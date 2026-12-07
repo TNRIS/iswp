@@ -1306,12 +1306,10 @@
                     if (entity_match) {
                         // Merge the Project Data.
                         try {
-                            entity_match['P2020'] += currentValue['P2020'];
-                            entity_match['P2030'] += currentValue['P2030'];
-                            entity_match['P2040'] += currentValue['P2040'];
-                            entity_match['P2050'] += currentValue['P2050'];
-                            entity_match['P2060'] += currentValue['P2060'];
-                            entity_match['P2070'] += currentValue['P2070'];
+                            for (let decade in Decades) {
+                                let decade_id = `P${decade}`;
+                                entity_match[decade_id] += currentValue[decade_id];
+                            }
                         } catch (e) {
                             console.log(`Problem merging Entity Data for ${entity_match?.EntityId}. Error: ${e}`);
                         }
