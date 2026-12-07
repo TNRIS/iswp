@@ -319,20 +319,10 @@
         toggleLockButton.addTo(map);
 
         map.fitBounds(TEXAS);
-
-        const baseLayer = L.maplibreGL({
-            style: 'https://tiles.openfreemap.org/styles/positron'
-        }).addTo(map);
-        const glMap = baseLayer.getMaplibreMap();
-        const keep = ['background', 'water', 'waterway', 'boundary_2', 'boundary_3', 'boundary_disputed'];
-
-        glMap.on('load', () => {
-            glMap.getStyle().layers.forEach((layer) => {
-                if (!keep.includes(layer.id)) {
-                    glMap.setLayoutProperty(layer.id, 'visibility', 'none');
-                }
-            });
+        const baseLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
         });
+        map.addLayer(baseLayer);
         // Remove default Prefix!
         map.attributionControl.setPrefix('');
 
@@ -603,6 +593,7 @@
 
                                     lines_sources.features.forEach((feature) => {
                                         if ($themeStore !== 'strategies') return;
+                                        if ($themeStore !== 'strategies') return;
                                         let jj = displayGeom(feature, {
                                             color: '#33B0FF',
                                             opacity: 1,
@@ -618,6 +609,7 @@
                                     });
 
                                     polygon_sources.features.forEach((feature) => {
+                                        if ($themeStore !== 'strategies') return;
                                         if ($themeStore !== 'strategies') return;
                                         let gj = displayGeom(feature, {
                                             color: '#3F556D',
@@ -635,6 +627,7 @@
 
                                     point_sources.features.forEach((feature, i) => {
                                         if ($themeStore !== 'strategies') return;
+                                        if ($themeStore !== 'strategies') return;
                                         let gj = displayGeom(feature, {
                                             color: '#33B0FF',
                                             opacity: 1,
@@ -649,6 +642,7 @@
                                     });
 
                                     if (markerstash?.length) {
+                                        if ($themeStore !== 'strategies') return;
                                         if ($themeStore !== 'strategies') return;
                                         markerstash.forEach((markeri) => {
                                             map.removeLayer(markeri);
@@ -1082,6 +1076,7 @@
 
                                 point_sources.features.forEach((feature, i) => {
                                     if ($themeStore !== 'supplies') return;
+                                    if ($themeStore !== 'supplies') return;
                                     let gj = displayGeom(feature, {
                                         color: '#33B0FF',
                                         opacity: 1,
@@ -1097,6 +1092,7 @@
                                 });
 
                                 lines_sources.features.forEach((feature) => {
+                                    if ($themeStore !== 'supplies') return;
                                     if ($themeStore !== 'supplies') return;
                                     let gj = displayGeom(feature, {
                                         color: '#0097d6',
@@ -1114,6 +1110,7 @@
 
                                 polygon_sources.features.forEach((feature) => {
                                     if ($themeStore !== 'supplies') return;
+                                    if ($themeStore !== 'supplies') return;
                                     let gj = displayGeom(feature, {
                                         color: '#3F556D',
                                         opacity: 1,
@@ -1129,6 +1126,7 @@
                                 });
 
                                 if (markerstash?.length) {
+                                    if ($themeStore !== 'supplies') return;
                                     if ($themeStore !== 'supplies') return;
                                     markerstash.forEach((markeri) => {
                                         map.removeLayer(markeri);
@@ -1431,6 +1429,10 @@
         {#if $themeStore === 'strategies'}
             <p class="note"
                 >Red triangles indicate capital projects associated with strategy supplies that have been assigned to a Water User Group.
+                Recommended reservoir footprints or representative locations may be hypothetical locations of facilities for regional water
+                planning purposes only as it relates to planning-level cost estimates. The locations presented in this site may be
+                conceptual in nature and may not represent actual locations of facilities. Siting of facilities are subject to studies,
+                designs, engineering, and/or contract negotiations to be determined by the project's sponsor at a later date.<a
                 Recommended reservoir footprints or representative locations may be hypothetical locations of facilities for regional water
                 planning purposes only as it relates to planning-level cost estimates. The locations presented in this site may be
                 conceptual in nature and may not represent actual locations of facilities. Siting of facilities are subject to studies,

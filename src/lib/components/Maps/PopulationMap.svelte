@@ -75,20 +75,9 @@
             [25.84, -93.51]
         ]);
 
-        const baseLayer = L.maplibreGL({
-            style: 'https://tiles.openfreemap.org/styles/positron'
-        }).addTo(map);
-        const glMap = baseLayer.getMaplibreMap();
-        const keep = ['background', 'water', 'waterway', 'boundary_2', 'boundary_3', 'boundary_disputed'];
-
-        glMap.on('load', () => {
-            glMap.getStyle().layers.forEach((layer) => {
-                if (!keep.includes(layer.id)) {
-                    glMap.setLayoutProperty(layer.id, 'visibility', 'none');
-                }
-            });
+        const baseLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
         });
-
         map.addLayer(baseLayer);
 
         // Remove default Prefix
@@ -345,6 +334,7 @@
                 });
 
                 let project = swdata?.projects[0];
+                if (project) {
                 if (project) {
                     let coords = coordFitter(project);
                     L.marker(coords, {
