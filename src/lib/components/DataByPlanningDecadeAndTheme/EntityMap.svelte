@@ -590,7 +590,6 @@
 
                                     lines_sources.features.forEach((feature) => {
                                         if ($themeStore !== 'strategies') return;
-                                        if ($themeStore !== 'strategies') return;
                                         let jj = displayGeom(feature, {
                                             color: '#33B0FF',
                                             opacity: 1,
@@ -606,7 +605,6 @@
                                     });
 
                                     polygon_sources.features.forEach((feature) => {
-                                        if ($themeStore !== 'strategies') return;
                                         if ($themeStore !== 'strategies') return;
                                         let gj = displayGeom(feature, {
                                             color: '#3F556D',
@@ -624,7 +622,6 @@
 
                                     point_sources.features.forEach((feature, i) => {
                                         if ($themeStore !== 'strategies') return;
-                                        if ($themeStore !== 'strategies') return;
                                         let gj = displayGeom(feature, {
                                             color: '#33B0FF',
                                             opacity: 1,
@@ -639,7 +636,6 @@
                                     });
 
                                     if (markerstash?.length) {
-                                        if ($themeStore !== 'strategies') return;
                                         if ($themeStore !== 'strategies') return;
                                         markerstash.forEach((markeri) => {
                                             map.removeLayer(markeri);
@@ -1073,7 +1069,6 @@
 
                                 point_sources.features.forEach((feature, i) => {
                                     if ($themeStore !== 'supplies') return;
-                                    if ($themeStore !== 'supplies') return;
                                     let gj = displayGeom(feature, {
                                         color: '#33B0FF',
                                         opacity: 1,
@@ -1089,7 +1084,6 @@
                                 });
 
                                 lines_sources.features.forEach((feature) => {
-                                    if ($themeStore !== 'supplies') return;
                                     if ($themeStore !== 'supplies') return;
                                     let gj = displayGeom(feature, {
                                         color: '#0097d6',
@@ -1107,7 +1101,6 @@
 
                                 polygon_sources.features.forEach((feature) => {
                                     if ($themeStore !== 'supplies') return;
-                                    if ($themeStore !== 'supplies') return;
                                     let gj = displayGeom(feature, {
                                         color: '#3F556D',
                                         opacity: 1,
@@ -1123,7 +1116,6 @@
                                 });
 
                                 if (markerstash?.length) {
-                                    if ($themeStore !== 'supplies') return;
                                     if ($themeStore !== 'supplies') return;
                                     markerstash.forEach((markeri) => {
                                         map.removeLayer(markeri);
