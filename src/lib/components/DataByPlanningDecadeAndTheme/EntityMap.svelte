@@ -5,9 +5,6 @@
     import { getContext, onMount } from 'svelte';
     import { scaleTonew, usd_format, objLeftjoin, commafy, coordFitter } from '$lib/helper';
     import { runOMS } from '$lib/leaflet/leaflet.oms.js';
-    import { maplibreGL } from '@maplibre/maplibre-gl-leaflet';
-    import { PMTiles } from 'pmtiles';
-    import 'maplibre-gl/dist/maplibre-gl.css';
 
     import { map } from 'd3';
 
@@ -319,20 +316,10 @@
         toggleLockButton.addTo(map);
 
         map.fitBounds(TEXAS);
-
-        const baseLayer = L.maplibreGL({
-            style: 'https://tiles.openfreemap.org/styles/positron'
-        }).addTo(map);
-        const glMap = baseLayer.getMaplibreMap();
-        const keep = ['background', 'water', 'waterway', 'boundary_2', 'boundary_3', 'boundary_disputed'];
-
-        glMap.on('load', () => {
-            glMap.getStyle().layers.forEach((layer) => {
-                if (!keep.includes(layer.id)) {
-                    glMap.setLayoutProperty(layer.id, 'visibility', 'none');
-                }
-            });
+        const baseLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
         });
+        map.addLayer(baseLayer);
         // Remove default Prefix!
         map.attributionControl.setPrefix('');
 
@@ -1308,12 +1295,10 @@
                     if (entity_match) {
                         // Merge the Project Data.
                         try {
-                            entity_match['P2020'] += currentValue['P2020'];
-                            entity_match['P2030'] += currentValue['P2030'];
-                            entity_match['P2040'] += currentValue['P2040'];
-                            entity_match['P2050'] += currentValue['P2050'];
-                            entity_match['P2060'] += currentValue['P2060'];
-                            entity_match['P2070'] += currentValue['P2070'];
+                            for (let decade in Decades) {
+                                let decade_id = `P${decade}`;
+                                entity_match[decade_id] += currentValue[decade_id];
+                            }
                         } catch (e) {
                             console.log(`Problem merging Entity Data for ${entity_match?.EntityId}. Error: ${e}`);
                         }
