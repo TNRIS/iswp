@@ -4,16 +4,11 @@
     import { onMount } from 'svelte';
     import { cap, coordFitter } from '$lib/helper.js';
     import * as L from 'leaflet';
-    import * as maplibregl from 'maplibre-gl';
     import 'leaflet/dist/leaflet.css';
-    import 'maplibre-gl/dist/maplibre-gl.css';
-    import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
-    import { maplibreGL } from '@maplibre/maplibre-gl-leaflet';
     const countyTable = 'county_extended';
     const regionTable = 'rwpas';
     const { title, swdata, constants } = $$props;
     const sourceMap = constants.sourcemap;
-    maplibregl.setWorkerUrl(workerUrl);
 
     function navigateToRegion({ data }) {
         window.location.replace(`/region/${data.letter}`);
@@ -334,7 +329,6 @@
                 });
 
                 let project = swdata?.projects[0];
-                if (project) {
                 if (project) {
                     let coords = coordFitter(project);
                     L.marker(coords, {
