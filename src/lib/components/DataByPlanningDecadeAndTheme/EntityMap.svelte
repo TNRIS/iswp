@@ -5,9 +5,6 @@
     import { getContext, onMount } from 'svelte';
     import { scaleTonew, usd_format, objLeftjoin, commafy, coordFitter } from '$lib/helper';
     import { runOMS } from '$lib/leaflet/leaflet.oms.js';
-    import { maplibreGL } from '@maplibre/maplibre-gl-leaflet';
-    import { PMTiles } from 'pmtiles';
-    import 'maplibre-gl/dist/maplibre-gl.css';
 
     import { map } from 'd3';
 
@@ -1427,10 +1424,6 @@
         {#if $themeStore === 'strategies'}
             <p class="note"
                 >Red triangles indicate capital projects associated with strategy supplies that have been assigned to a Water User Group.
-                Recommended reservoir footprints or representative locations may be hypothetical locations of facilities for regional water
-                planning purposes only as it relates to planning-level cost estimates. The locations presented in this site may be
-                conceptual in nature and may not represent actual locations of facilities. Siting of facilities are subject to studies,
-                designs, engineering, and/or contract negotiations to be determined by the project's sponsor at a later date.<a
                 Recommended reservoir footprints or representative locations may be hypothetical locations of facilities for regional water
                 planning purposes only as it relates to planning-level cost estimates. The locations presented in this site may be
                 conceptual in nature and may not represent actual locations of facilities. Siting of facilities are subject to studies,
